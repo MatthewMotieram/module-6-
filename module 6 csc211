@@ -1,0 +1,58 @@
+import java.awt.*;
+import java.awt.event.*;
+
+public class EmployeeForm extends Frame implements ActionListener {
+
+    TextField nameField, idField, deptField;
+    Button submitButton;
+    Label displayLabel;
+
+    EmployeeForm() {
+        setLayout(new FlowLayout());
+
+        add(new Label("Name:"));
+        nameField = new TextField(20);
+        add(nameField);
+
+        add(new Label("Employee ID:"));
+        idField = new TextField(20);
+        add(idField);
+
+        add(new Label("Department:"));
+        deptField = new TextField(20);
+        add(deptField);
+
+        submitButton = new Button("Submit");
+        add(submitButton);
+        submitButton.addActionListener(this);
+
+        displayLabel = new Label("");
+        add(displayLabel);
+
+        setTitle("Employee Information Form");
+        setSize(300, 200);
+        setVisible(true);
+
+        addWindowListener(new WindowAdapter() {
+            public void windowClosing(WindowEvent we) {
+                dispose();
+            }
+        });
+    }
+
+    public static void main(String[] args) {
+        new EmployeeForm();
+    }
+}
+
+}
+1. Java AWT is platform dependent
+It uses the native GUI of the operating system, so components look and act like the OS.
+2. Java runs on a Virtual Machine (JVM)
+JVM executes Java bytecode instead of hardware directly.
+3. Object is always at the top
+All classes in Java inherit from Object.
+4. Java package
+A package groups related classes and interfaces.
+5. Event in Java
+An event is an action like a button click or key press.
